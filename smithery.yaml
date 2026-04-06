@@ -1,0 +1,26 @@
+name: maxicar-travel
+description: Search transfers, rent cars, and book rides in Montenegro. Real-time pricing from multiple licensed providers. Covers Tivat & Podgorica airports, Budva, Kotor, and all Montenegro.
+icon: car
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      MAXICAR_API_URL:
+        type: string
+        default: "https://maxicar.me"
+        description: "MAXICAR API base URL"
+      MAXICAR_BOT_SECRET:
+        type: string
+        description: "Bot API authentication secret"
+    required:
+      - MAXICAR_BOT_SECRET
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["dist/index.js"],
+      env: {
+        MAXICAR_API_URL: config.MAXICAR_API_URL || "https://maxicar.me",
+        MAXICAR_BOT_SECRET: config.MAXICAR_BOT_SECRET
+      }
+    })
